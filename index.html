@@ -161,7 +161,7 @@ footer p{max-width:70ch;margin:0}
         <label class="lang" for="q" id="srcLang">Persian name</label>
         <button class="icon" id="clear" type="button" aria-label="Clear"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
       </div>
-      <input id="q" type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="Ramin or رامین">
+      <input id="q" type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="Type a name">
       <p class="hint" id="hint"></p>
     </div>
     <div class="divider"><button class="swap" id="swap" type="button" aria-label="Swap direction" title="Swap direction"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v13M2.5 12.5 6 16l3.5-3.5M14 17V4M10.5 7.5 14 4l3.5 3.5"/></svg></button></div>
@@ -930,12 +930,11 @@ function setMode(m,keepQ){
   mode=m;store.set('ainm-mode',m);
   $('srcLang').textContent=m==='fa'?'Persian name':'Irish name';
   $('hint').textContent=m==='fa'?'Persian letters give the best guess at long vowels.':'With or without accents: Cian, Siobhan, Niamh…';
-  $('q').placeholder=m==='fa'?'Ramin or رامین':'Cian';
   if(!keepQ)run();
 }
 
 function run(){
-  const q=$('q').value; store.set('ainm-q',q);
+  const q=$('q').value; $('clear').style.visibility=q?'visible':'hidden';
   const it=lookup(q);
   if(it&&it.dir!==mode)setMode(it.dir,true);
   show(it);
@@ -1046,8 +1045,8 @@ if(ownComputer){$('aiset').hidden=false}
 if(runtime){window.claude.use('sample').then(s=>{sample=s||null;if(cur)show(cur)}).catch(()=>{})}
 
 // ---- start
-const m0=store.get('ainm-mode'), q0=store.get('ainm-q');
-$('q').value=q0==null?'Ramin':q0;
+const m0=store.get('ainm-mode');
+$('q').value='';
 setMode(m0==='ga'?'ga':'fa',true);
 renderRecent();
 run();
