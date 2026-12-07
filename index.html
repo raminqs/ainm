@@ -680,7 +680,70 @@ const MORE = `سهیل Soheil soheyl
 صمد Samad samad
 حجت Hojjat hojjat
 حمزه Hamzeh hamzeh
-طه Taha táhá`;
+طه Taha táhá
+غلام Gholam gholám
+نبی Nabi nabi
+غلامعلی Gholamali gholámali
+غلامعباس Gholamabbas gholámabbás
+ولی Vali vali
+قلی Gholi gholi
+امام Emam emám
+خلیل Khalil khalil
+جلیل Jalil jalil
+جبار Jabbar jabbár
+ستار Sattar sattár
+غفار Ghaffar ghaffár
+غفور Ghafour ghafur
+قهرمان Ghahreman ghahremán
+کمال Kamal kamál
+نعمت Nemat nemat
+رحمت Rahmat rahmat
+عزت Ezzat ezzat
+قدرت Ghodrat ghodrat
+همت Hemmat hemmat
+صفدر Safdar safdar
+صفر Safar safar
+رجب Rajab rajab
+رمضان Ramezan ramezán
+شعبان Shaban shabán
+محرم Moharram moharram
+مراد Morad morád
+نوروز Norouz noruz
+یزدان Yazdan yazdán
+مختار Mokhtar mokhtár
+مظفر Mozaffar mozaffar
+مقصود Maghsoud maghsud
+معصوم Masoum masum
+موحد Movahed movahhed
+لقمان Loghman loghmán
+عثمان Osman osmán
+عمر Omar omar
+ایوب Ayoub ayyub
+الیاس Elyas elyás
+اسحاق Eshagh es-hágh
+هارون Haroun hárun
+ذکریا Zakaria zakariyá
+فضل Fazl fazl
+لطفعلی Lotfali lotfali
+حسینعلی Hosseinali hosseynali
+محمدعلی Mohammadali mohammadali
+محمدحسین Mohammadhossein mohammadhosseyn
+محمدرضا Mohammadreza mohammadrezá
+محمدمهدی Mohammadmahdi mohammadmahdi
+امیرمحمد Amirmohammad amirmohammad
+سیدعلی Seyedali seyyedali
+سید Seyed seyyed
+سیده Seyedeh seyyedeh
+گل Gol gol
+بلقیس Belgheis belgheys
+حوا Hava havvá
+ربابه Robabeh robábeh
+فخری Fakhri fakhri
+بتول Batoul batul
+اقدس Aghdas aghdas
+اشرف Ashraf ashraf
+اکرم Akram akram
+عذرا Ozra ozrá`;
 // Irish names: [Irish, Persian letters, sound guide, note, alternative spellings]
 const GA = [
  ['Cian','کیِن','KEE-en','C in Irish is always a hard K, never S. So not سیان.',['kian','keane']],
@@ -1253,7 +1316,7 @@ function faToGa(input){
       const m=LMAP[c]; if(m) C(m==='kh'?'ch':m,m==='tsh'?'ch':m);
     }
     // Persian script leaves short vowels unwritten: guess an "a" inside consonant clusters
-    const out=[];
+    const out=[], e=U.length, end=e>2&&U[e-3].t==='C'&&U[e-2].s==='n'&&/^[gd]$/.test(U[e-1].s)&&U[e-1].t==='C'?U.pop():null;   // -ang, -and stay together: رنگ
     for(let k=0;k<U.length;k++){
       const u=U[k],n=U[k+1],nn=U[k+2],hasV=out.some(x=>x.t==='V');
       out.push(u);
@@ -1262,6 +1325,7 @@ function faToGa(input){
       if(!hasV||k+1===U.length-1) out.push({t:'V',s:'a',en:'a'});
       else if(nn&&nn.t==='C'){out.push(n,{t:'V',s:'a',en:'a'});k++}
     }
+    if(end)out.push(end);
     U=out;
   } else {
     const s=input.toLowerCase().normalize('NFC');
@@ -1372,6 +1436,7 @@ function blocks(t){
   if(m=k.match(/^ابوال(.{2,})$/))return 'abol'+name(m[1]);
   if(m=k.match(/^(.{2,})الله(ی?)$/))return name(m[1])+'olláh'+(m[2]&&'i');
   if(m=k.match(/^(.{2,})الدین(ی?)$/))return name(m[1])+'oddin'+(m[2]&&'i');
+  for(let i=3;i<=k.length-3;i++){const a=IDX.fa.get(k.slice(0,i)),b=a&&IDX.fa.get(k.slice(i));if(b)return toSounds(a.ga)+(/[áaeiou]$/.test(toSounds(a.ga))&&/^[áaeiou]/.test(toSounds(b.ga))?'-':'')+toSounds(b.ga)}   // two names joined: غلام‌نبی
   for(const e in TAIL)if(k.endsWith(e)&&k.length>=e.length+3)return name(k.slice(0,-e.length))+TAIL[e];
   for(const h in HEAD)if(k.startsWith(h)&&k.length>=h.length+3)return HEAD[h]+snd(k.slice(h.length));
   return '';
@@ -1438,7 +1503,9 @@ function breakdown(it){
       }
     }
     if(!ga){
-      const r2=gaToFa(it.ga);ga=sliceIrish(r2,groups(r2.units),it.ga);
+      const r3=faToGa(toSounds(it.ga));
+      if(r3.ga===it.ga){ga=groups(r3.units).map(g=>g.map(u=>u.s).join(''));ga[0]=ga[0].charAt(0).toUpperCase()+ga[0].slice(1)}   // split by sound: Mo-ham-mad-há-dí
+      else {const r2=gaToFa(it.ga);ga=sliceIrish(r2,groups(r2.units),it.ga)}
       const st=G.map(g=>g[0].i);
       if(src&&ga.length===G.length&&!st.includes(undefined)&&ga.every((x,k)=>strip(x)[0]===strip(ruleSegs[k])[0])){
         const ch=[...nfa(src)];fa=st.map((x,k)=>ch.slice(k?x:0,k+1<st.length?st[k+1]:ch.length).join(''));
