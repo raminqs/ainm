@@ -1,6 +1,6 @@
 # Ainm · نام
 
-A one-page tool that writes Persian names in Irish spelling, so Irish people say them right (رامین → Rámín), and Irish names in Persian letters, so Persian speakers can say them (Cian → کیَن).
+A one-page tool that writes Persian names in Irish spelling, so Irish people say them right (رامین → Rámín), and Irish names in Persian letters, so Persian speakers can say them (Cian → کیِن).
 
 **Open it: https://raminqs.github.io/ainm/**
 

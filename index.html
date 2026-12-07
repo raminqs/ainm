@@ -581,7 +581,7 @@ const MORE = `سهیل Soheil soheyl
 سلما Salma salmá`;
 // Irish names: [Irish, Persian letters, sound guide, note, alternative spellings]
 const GA = [
- ['Cian','کیَن','KEE-an','C in Irish is always a hard K, never S. So not سیان.',['kian','keane']],
+ ['Cian','کیِن','KEE-en','C in Irish is always a hard K, never S. So not سیان.',['kian','keane']],
  ['Ciarán','کیران','KEER-awn','',['kieran','kieron']],
  ['Ciara','کیرا','KEER-a','',['keira','kiara']],
  ['Niamh','نیو','NEEV','mh sounds like v.',['neve','neeve']],
@@ -616,7 +616,7 @@ const GA = [
  ['Áine','آنیا','AW-nya','',['anya']],
  ['Clíona','کلینا','KLEE-na','',['cleona']],
  ['Éanna','اِینا','AY-na','',['enda']],
- ['Cillian','کیلیَن','KIL-ee-an','',['killian']],
+ ['Cillian','کیلیِن','KIL-ee-en','',['killian']],
  ['Conall','کانِل','KON-al'],
  ['Conchúr','کانخور','KON-a-khoor','The everyday English form is Conor.',['conor','connor','conchobhar']],
  ['Rónán','رونان','ROH-nawn'],
@@ -694,7 +694,7 @@ function syllabify(units, stress){
 }
 
 // ---- Irish spelling -> Persian letters
-const GV=[['aoi','ی','ee'],['ao','ی','ee'],['eoi','و','oh'],['eo','و','oh'],['uai','و','oo'],['ua','و','oo'],['aí','ی','ee'],['uí','ی','ee'],['ái','ا','aw'],['eá','ا','aw'],['iá','یا','ee-aw'],['á','ا','aw'],['éa','ِی','ay'],['éi','ِی','ay'],['ae','ِی','ay'],['é','ِی','ay'],['ío','ی','ee'],['í','ی','ee'],['ói','و','oh'],['ó','و','oh'],['úi','و','oo'],['ú','و','oo'],['ia','یَ','ee-a'],['ea','َ','a'],['ai','َ','a'],['ei','ِ','e'],['io','ِ','i'],['iu','یو','yu'],['oi','ُ','o'],['ui','ِ','i'],['a','َ','a'],['e','ِ','e'],['i','ِ','i'],['o','ُ','o'],['u','ُ','u']].sort((a,b)=>b[0].length-a[0].length);
+const GV=[['aoi','ی','ee'],['ao','ی','ee'],['eoi','و','oh'],['eo','و','oh'],['uai','و','oo'],['ua','و','oo'],['aí','ی','ee'],['uí','ی','ee'],['ái','ا','aw'],['eá','ا','aw'],['iá','یا','ee-aw'],['á','ا','aw'],['éa','ِی','ay'],['éi','ِی','ay'],['ae','ِی','ay'],['é','ِی','ay'],['ío','ی','ee'],['í','ی','ee'],['ói','و','oh'],['ó','و','oh'],['úi','و','oo'],['ú','و','oo'],['ia','یِ','ee-e'],['ea','َ','a'],['ai','َ','a'],['ei','ِ','e'],['io','ِ','i'],['iu','یو','yu'],['oi','ُ','o'],['ui','ِ','i'],['a','َ','a'],['e','ِ','e'],['i','ِ','i'],['o','ُ','o'],['u','ُ','u']].sort((a,b)=>b[0].length-a[0].length);
 const GC=[['bhf','و','v'],['bh','و','v'],['mh','و','v'],['dh','',''],['gh','',''],['th','ه','h'],['ch','خ','kh'],['ph','ف','f'],['fh','',''],['sh','ه','h'],['ts','ت','t'],['nn','ن','n'],['ll','ل','l'],['rr','ر','r'],['c','ک','k'],['g','گ','g'],['b','ب','b'],['d','د','d'],['f','ف','f'],['h','ه','h'],['j','ج','j'],['k','ک','k'],['l','ل','l'],['m','م','m'],['n','ن','n'],['p','پ','p'],['r','ر','r'],['t','ت','t'],['v','و','v'],['w','و','w'],['y','ی','y'],['z','ز','z'],['x','کس','x'],['q','ک','k']].sort((a,b)=>b[0].length-a[0].length);
 const GSPEC=[['eadhbh','ِیو','ayv'],['iamh','یو','eev'],['aodh','ِی','ay'],['adh','ای','ai','ا','a'],['agh','ای','ai','ا','a'],['eadh','ای','ai','ا','a']].sort((a,b)=>b[0].length-a[0].length);
 const VOW='aeiouáéíóú', SLENDER='eiéí';
@@ -726,6 +726,7 @@ function gaToFa(word){
     if(k===0) f = f==='ا'?'آ':'ا'+f;
     else if(U[k-1].t==='V') f=(short?'ئ':'')+f;
     if(k===U.length-1&&short) f=f.slice(0,-1)+({'َ':'ا','ِ':'ه','ُ':'و'}[f.slice(-1)]);
+    if(k===U.length-1&&u.en==='ee-e'){f=f.slice(0,-1)+'ا';u.en='ee-a'}   // final -ia: Maria
     u.out=f;out+=f;
   });
   const lastU=U[U.length-1];
@@ -857,7 +858,7 @@ function breakdown(it){
     const r=gaToFa(it.ga), G=groups(r.units);
     ga=sliceIrish(r,G,it.ga);
     const f=G.map(g=>g.map(u=>u.out||'').join(''));
-    if(nfa(f.join(''))===nfa(it.fa||''))fa=f;
+    if(nfa(f.join(''))===nfa(it.fa||''))fa=it.fa.includes('یِ')?f:f.map(x=>x.replace('یِ','ی'));   // Ciara: کی-را
     if(say.length!==ga.length)say=r.say.split('-').filter(Boolean);
   }
   if(!ga||ga.length<2||ga.some(s=>!s))return null;
@@ -979,7 +980,7 @@ Reply with only a JSON object: {"latin":"","persian":"","sounds":"","note":""}.
 "sounds": lowercase, using exactly these vowels: á (long, written ا or آ), a (short), e, o, i (ee), u (oo), ey (ay); and kh, gh, sh, zh, ch, j, y, v for consonants. Put a hyphen only where two vowels meet. Examples: رامین rámin, سهیل soheyl, عطیه atiyeh, سعیده sa-ideh, گلناز golnáz.
 "note": one short sentence on the name's meaning or origin, or "" if unsure. Do not describe the pronunciation.`;
   return (
-    `"${n}" is an Irish (Gaelic) first name. Give: "irish": its standard Irish spelling with fadas; "persian": how it is said in Ireland, written in Persian script with vowel marks where they help a Persian reader (for example Cian becomes کیَن, not سیان); "guide"; "note". ${shape}`);
+    `"${n}" is an Irish (Gaelic) first name. Give: "irish": its standard Irish spelling with fadas; "persian": how it is said in Ireland, written in Persian script with vowel marks where they help a Persian reader (for example Cian becomes کیِن, not سیان); "guide"; "note". ${shape}`);
 }
 async function askClaude(text){
   if(sample){const r=await sample(text,{modelTier:'default'});return r.text}
