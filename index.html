@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Ainm · نام</title>
-<meta name="description" content="See a Persian name in Irish spelling, or an Irish name in Persian letters, with how to say it.">
+<meta name="description" content="Type a Persian name to see it in Irish spelling, or an Irish name to see it in Persian letters, with how to say it.">
+<link rel="canonical" href="https://raminqs.github.io/ainm/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raminqs.github.io/ainm/">
+<meta property="og:title" content="Ainm · نام: say Persian and Irish names right">
+<meta property="og:description" content="Type a Persian name to see it in Irish spelling, or an Irish name to see it in Persian letters, with how to say it.">
+<meta property="og:image" content="https://raminqs.github.io/ainm/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Soheil written Sohéil in Irish spelling, and Niamh written نیو in Persian letters">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b7d55'/%3E%3Ctext x='32' y='47' font-family='Arial,sans-serif' font-size='44' font-weight='700' fill='white' text-anchor='middle'%3E%C3%A1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;600;700&display=swap">
 <style>
@@ -82,6 +95,13 @@ button{font-family:inherit}
 .tile .ts.st{color:var(--ink)}
 .tile.on{background:color-mix(in srgb,var(--acc) 20%,transparent);transform:translateY(-3px)}
 .plus{align-self:center;color:var(--soft);font-weight:600}
+.long .big:not(.empty){font-size:clamp(34px,5.6vw,58px);line-height:1.12;overflow-wrap:break-word}
+.long .big[lang=fa]{line-height:1.4}
+.long .say b{white-space:normal;border-radius:18px;font-size:clamp(17px,2.2vw,21px)}
+.say>span{white-space:nowrap;flex:none}
+.word{flex:0 1 auto;margin:0 14px 8px 0}
+.wh{margin:0 0 6px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.wh [lang=fa]{color:var(--tq);font-weight:600}
 .meta{margin-top:16px}
 .badge{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--fill);color:var(--soft);margin-inline-end:6px}
 .badge:empty{display:none}
@@ -133,6 +153,7 @@ footer p{max-width:70ch;margin:0}
 .show-second{font-size:clamp(32px,6vw,80px);font-weight:700;color:var(--tq);margin-top:14px;line-height:1.3}
 .show-second[lang=ga]{font-family:var(--disp);color:var(--ink);letter-spacing:-.03em}
 .show-say{justify-self:center;margin-top:28px;font-size:clamp(22px,3.4vw,40px);font-weight:700;background:var(--fill);padding:10px 28px;border-radius:999px}
+.show.long .show-big{font-size:clamp(44px,9vw,128px);line-height:1.1;overflow-wrap:break-word}.show.long .show-big[lang=fa]{line-height:1.4}.show.long .show-say{border-radius:28px}
 .show small{display:block;color:var(--soft);margin-top:28px;font-size:14px}
 .tile:focus-visible,.btn:focus-visible,.chip:focus-visible,.swap:focus-visible,.icon:focus-visible,nav a:focus-visible,summary:focus-visible,.linkbtn:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
 @media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}nav a.lk{display:none}}
@@ -161,7 +182,7 @@ footer p{max-width:70ch;margin:0}
         <label class="lang" for="q" id="srcLang">Persian name</label>
         <button class="icon" id="clear" type="button" aria-label="Clear"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
       </div>
-      <input id="q" type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="Type a name">
+      <input id="q" type="text" maxlength="80" dir="auto" autocomplete="off" spellcheck="false" placeholder="Type a name or full name">
       <p class="hint" id="hint"></p>
     </div>
     <div class="divider"><button class="swap" id="swap" type="button" aria-label="Swap direction" title="Swap direction"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v13M2.5 12.5 6 16l3.5-3.5M14 17V4M10.5 7.5 14 4l3.5 3.5"/></svg></button></div>
@@ -235,7 +256,7 @@ footer p{max-width:70ch;margin:0}
             <tr><td>ú</td><td>"oo"</td><td class="fa" lang="fa">و</td><td>Parastú, Masúd</td></tr>
             <tr><td>é</td><td>"ay"</td><td class="fa" lang="fa">ِی</td><td>Méabh, Éanna</td></tr>
             <tr><td>ó</td><td>"oh"</td><td class="fa" lang="fa">و</td><td>Rónán, Chosró</td></tr>
-            <tr><td>a e o</td><td>short, no fada</td><td class="fa" lang="fa">َ ِ ُ</td><td>Maryam, Mohsen</td></tr>
+            <tr><td>a e o</td><td>short, no fada</td><td class="fa" lang="fa">ـَ ـِ ـُ</td><td>Maryam, Mohsen</td></tr>
           </tbody>
         </table></div>
       </div>
@@ -244,6 +265,7 @@ footer p{max-width:70ch;margin:0}
 
   <footer>
     <p>Irish <i>ainm</i> and Persian <span lang="fa">نام</span> (nām) both come from the same ancient Indo-European word for "name". Sounds are given as said in Ireland today; regional accents vary. Names marked "Rough guess" are worked out from spelling alone and may be wrong.</p>
+    <p id="priv" style="margin-top:10px">The names you type stay in your browser. There are no accounts, cookies or tracking; fonts load from Google. Is a name wrong? <a href="https://github.com/raminqs/ainm/issues" target="_blank" rel="noopener noreferrer" style="color:var(--acc)">Report it on GitHub</a>.</p>
   </footer>
 </main>
 
@@ -650,6 +672,210 @@ const GA = [
  ['Fiadh','فیا','FEE-a','dh at the end is silent.']
 ];
 
+// Persian family names: script, usual Latin spelling, sounds (same letters as MORE). Names like کریمی or حسین‌پور are also built from the first-name list, see derive().
+const SURFA = `محمدی Mohammadi mohammadi
+حسینی Hosseini hosseyni
+احمدی Ahmadi ahmadi
+رضایی Rezaei rezáyi
+رضائی Rezaei rezáyi
+کریمی Karimi karimi
+موسوی Mousavi musavi
+هاشمی Hashemi háshemi
+جعفری Jafari jafari
+صادقی Sadeghi sádeghi
+رحیمی Rahimi rahimi
+ابراهیمی Ebrahimi ebráhimi
+حیدری Heydari heydari
+نوری Nouri nuri
+قاسمی Ghasemi ghásemi
+کاظمی Kazemi kázemi
+اکبری Akbari akbari
+عباسی Abbasi abbási
+امینی Amini amini
+یوسفی Yousefi yusefi
+شریفی Sharifi sharifi
+مرادی Moradi morádi
+اسدی Asadi asadi
+رستمی Rostami rostami
+زارعی Zarei záre-i
+باقری Bagheri bágheri
+طاهری Taheri táheri
+نظری Nazari nazari
+سلطانی Soltani soltáni
+قربانی Ghorbani ghorbáni
+اسماعیلی Esmaeili esmá-ili
+علوی Alavi alavi
+مهدوی Mahdavi mahdavi
+رضوی Razavi razavi
+تهرانی Tehrani tehráni
+اصفهانی Esfahani esfaháni
+شیرازی Shirazi shirázi
+تبریزی Tabrizi tabrizi
+کاشانی Kashani kásháni
+خراسانی Khorasani khorásáni
+کرمانی Kermani kermáni
+یزدی Yazdi yazdi
+گیلانی Gilani giláni
+کرمی Karami karami
+رحمانی Rahmani rahmáni
+رحمتی Rahmati rahmati
+سلیمانی Soleimani soleymáni
+سنگانی Sangani sangáni
+داوودی Davoudi dávudi
+داودی Davoudi dávudi
+فرهادی Farhadi farhádi
+بهرامی Bahrami bahrámi
+جوادی Javadi javádi
+حسنی Hasani hasani
+میرزایی Mirzaei mirzáyi
+خانی Khani kháni
+خسروی Khosravi khosravi
+پهلوی Pahlavi pahlavi
+فروغی Foroughi forughi
+ملکی Maleki maleki
+منصوری Mansouri mansuri
+محمودی Mahmoudi mahmudi
+نجفی Najafi najafi
+ناصری Naseri náseri
+نادری Naderi náderi
+امیری Amiri amiri
+جلالی Jalali jaláli
+جمالی Jamali jamáli
+کمالی Kamali kamáli
+صالحی Salehi sálehi
+صفری Safari safari
+فتحی Fathi fathi
+فلاحی Fallahi falláhi
+قنبری Ghanbari ghanbari
+قیاسی Ghiasi ghiyási
+گودرزی Goudarzi gudarzi
+لطفی Lotfi lotfi
+محبی Mohebbi mohebbi
+مظفری Mozaffari mozaffari
+مقدم Moghaddam moghaddam
+نعمتی Nemati nemati
+وحیدی Vahidi vahidi
+یعقوبی Yaghoubi yaghubi
+یزدانی Yazdani yazdáni
+شاملو Shamlou shámlu
+فرخزاد Farrokhzad farrokhzád
+سپهری Sepehri sepehri
+بهبهانی Behbahani behbaháni
+شجریان Shajarian shajariyán
+کیارستمی Kiarostami kiyárostami
+انصاری Ansari ansári
+بهمنی Bahmani bahmani
+توکلی Tavakoli tavakoli
+جهانگیری Jahangiri jahángiri
+حاتمی Hatami hátami
+حبیبی Habibi habibi
+خلیلی Khalili khalili
+دهقان Dehghan dehghán
+دهقانی Dehghani dehgháni
+رنجبر Ranjbar ranjbar
+زمانی Zamani zamáni
+سعیدی Saeedi sa-idi
+شفیعی Shafiei shafi-i
+شهبازی Shahbazi shahbázi
+ضیایی Ziaei ziyáyi
+عزیزی Azizi azizi
+عبداللهی Abdollahi abdolláhi
+فاطمی Fatemi fátemi
+کاویانی Kaviani káviyáni
+کیانی Kiani kiyáni
+مومنی Momeni momeni
+همتی Hemmati hemmati
+زاده Zadeh zádeh
+پور Pour pur
+نژاد Nejad nezhád
+فر Far far
+نیا Nia niyá
+خواه Khah kháh
+دوست Doust dust`;
+// Irish family names: Irish | Persian letters | guide | English form | Persian letters | guide. Ó, Mac and so on are added from PRE.
+const SURGA = `Ó Murchú|مورَخو|MUR-a-khoo|Murphy|مِرفی|MUR-fee
+Ó Ceallaigh|کَلی|KAL-ee|Kelly|کِلی|KEL-ee
+Ó Súilleabháin|سولَوان|SOO-la-wawn|Sullivan|سالیوِن|SUL-i-van
+Breathnach|برَنَخ|BRAN-akh|Walsh|والش|WOLSH
+Mac Gabhann|گاوَن|GOW-an|Smith|اسمیت|SMITH
+Ó Briain|بریِن|BREE-en|Brien|برایِن|BRY-en
+Ó Broin|برین|BRIN|Byrne|بِرن|BURN
+Ó Riain|ریِن|REE-en|Ryan|رایِن|RY-en
+Ó Conchúir|کانَخور|KON-a-khoor|Connor|کانِر|KON-er
+Ó Néill|نِیل|NAYL|Neill|نیل|NEEL
+Ó Raghallaigh|رایلی|RY-lee|Reilly|رایلی|RY-lee
+Ó Dochartaigh|داخَرتی|DOKH-ar-tee|Doherty|داهِرتی|DO-her-tee
+Mac Cárthaigh|کارهی|KAWR-hee|McCarthy|مَکارتی|ma-KAR-tee
+Ó Gallchóir|گالاخور|GAL-a-khoor|Gallagher|گالاهِر|GAL-a-her
+Ó Dálaigh|دالی|DAW-lee|Daly|دِیلی|DAY-lee
+Ó Conaill|کانِل|KON-il|Connell|کانِل|KON-el
+Ó Domhnaill|دونِل|DOH-nil|Donnell|دانِل|DON-el
+Ó Dónaill|دونِل|DOH-nil
+Ó Cinnéide|کینِیده|ki-NAY-da|Kennedy|کِنِدی|KEN-e-dee
+Ó Loingsigh|لینگشی|LING-shee|Lynch|لینچ|LINCH
+Ó Muireadhaigh|مویری|MWIR-ee|Murray|ماری|MUR-ee
+Ó Cuinn|کوین|KWIN|Quinn|کوین|KWIN
+Ó Mórdha|مورا|MOH-ra|Moore|مور|MOOR
+Mac Lochlainn|لاخلین|LOKH-lin|McLoughlin|مَک لاخلین|mak-LOKH-lin
+Ó Cearbhaill|کَرول|KAR-ool|Carroll|کَرول|KAR-ol
+Ó Conghaile|کانیلا|KUN-ee-la|Connolly|کانِلی|KON-o-lee
+Ó Laoghaire|لیره|LEE-ra|Leary|لیری|LEER-ee
+Ó Floinn|فلین|FLIN|Flynn|فلین|FLIN
+Ó Ruairc|رورک|ROO-irk|Rourke|رورک|RORK
+Mac Diarmada|دیرمَدا|DEER-ma-da|McDermott|مَک دِرموت|mak-DER-mot
+Mac Domhnaill|دونِل|DOH-nil|McDonnell|مَک دانِل|mak-DON-el
+Ó Nualláin|نولان|NOO-lawn|Nolan|نولَن|NOH-lan
+Ó hUiginn|هیگین|HIG-in|Higgins|هیگینز|HIG-inz
+Ó hÓgáin|هوگان|HOH-gawn|Hogan|هوگَن|HOH-gan
+de Búrca|بورکا|BOOR-ka|Burke|بِرک|BURK
+Mac Gearailt|گَرِلت|GAR-ilt|Fitzgerald|فیتزجِرالد|fits-JER-ald
+Ó Faoláin|فِیلان|FAY-lawn|Whelan|ویلَن|WEE-lan
+Ó Dubhghaill|دوویل|DOO-il|Doyle|دُیل|DOYL
+Ó Buachalla|بوخَلا|BOO-kha-la|Buckley|باکلی|BUK-lee
+Ó Colmáin|کولومان|KUL-a-mawn|Coleman|کولمَن|KOHL-man
+Ó Cathasaigh|کَهَسی|KA-ha-see|Casey|کِیسی|KAY-see
+Ó Catháin|کَهان|ka-HAWN|Kane|کِین|KAYN
+Ó Flaithearta|فلاهَرتا|FLA-har-ta|Flaherty|فلاهِرتی|FLA-her-tee
+Ó Máille|مالیا|MAW-lya|Malley|مَلی|MAL-ee
+Ó Séaghdha|شِی|SHAY|Shea|شِی|SHAY
+Ó Sé|شِی|SHAY
+Ó Tuama|توما|TOO-ma|Twomey|تومی|TOO-mee
+Ó Ríordáin|ریردان|REER-dawn|Riordan|ریردَن|REER-dan
+Ó Donnabháin|دونَوان|DUN-a-vawn|Donovan|دانِوَن|DON-o-van
+Ó Drisceoil|دریشکول|DRISH-kohl|Driscoll|دریسکول|DRIS-kol
+Ó Tuathail|توهِل|TOO-hil|Toole|تول|TOOL
+Ó hEaghra|هارا|HA-ra|Hara|هارا|HA-ra
+Ó Gráda|گرادا|GRAW-da|Grady|گرِیدی|GRAY-dee
+Ó Dubhda|دودا|DOO-da|Dowd|داود|DOWD
+Mac Mathúna|مَهونا|ma-HOO-na|McMahon|مَک مان|mak-MAHN
+Ó Mathúna|مَهونا|ma-HOO-na|Mahony|ماهَنی|MA-ha-nee
+Mac Suibhne|سیونه|SIV-na|Sweeney|سوینی|SWEE-nee
+Mac an Bhaird|وارد|WARD|Ward|وارد|WARD
+Ó hAodha|هِی|HAY|Hayes|هِیز|HAYZ
+Ó hEidhin|هاین|HINE|Hynes|هاینز|HINEZ
+Ó Cléirigh|کلِیری|KLAY-ree|Cleary|کلیری|KLEER-ee
+Ó Caoimh|کیو|KEEV|Keeffe|کیف|KEEF
+Ó Conaire|کانِره|KUN-i-ra|Conroy|کانرُی|KON-roy
+Ó Foghlú|فولو|FOH-loo|Foley|فولی|FOH-lee
+Ó Fearghail|فَرِل|FAR-il|Farrell|فَرِل|FAR-el
+Ó Cuilinn|کیلین|KIL-in|Cullen|کالِن|KUL-en
+Mac Craith|کرَه|KRAH|McGrath|مَگرا|ma-GRAH
+Mac Cába|کابا|KAW-ba|McCabe|مَکِیب|ma-KAYB
+Mac Cormaic|کورمِک|KOR-mik|McCormack|مَکورمَک|ma-KOR-mak
+Ó Cadhla|کایلا|KY-la|Kiely|کایلی|KY-lee
+Ó Baoill|بیل|BWEEL|Boyle|بُیل|BOYL
+Ó Braonáin|برِینان|BRAY-nawn|Brennan|برِنَن|BREN-an
+Ó Dubhagáin|دوگان|DOO-gawn|Duggan|داگَن|DUG-an
+Ó Duinn|دین|DIN|Dunne|دان|DUN
+Ó Duibhir|دیوِر|DIV-ir|Dwyer|دوایِر|DWY-er
+Ó hAnnluain|هانلون|HAN-loon|Hanlon|هَنلَن|HAN-lon
+Ó Maonaigh|مینی|MWEE-nee|Mooney|مونی|MOO-nee
+Ó Meachair|ماخِر|MAKH-ir|Maher|مار|MAR
+Ó Tiarnaigh|تیرنی|TEER-nee|Tierney|تیرنی|TEER-nee
+Ó Treasaigh|ترَسی|TRA-see|Tracey|ترِیسی|TRAY-see`;
+// small words in Irish family names: [as written, Persian letters, guide, what it means]
+const PRE = {__proto__:null,o:['Ó','او','oh','Ó means "descendant of".'],ni:['Ní','نی','nee','Ní is the form of Ó used by women.'],nic:['Nic','نیک','nik','Nic is the form of Mac used by women.'],mac:['Mac','مَک','mak','Mac means "son of".'],mag:['Mag','مَگ','mag',''],ui:['Uí','ای','ee',''],mhic:['Mhic','ویک','vik',''],de:['de','دِ','deh',''],an:['an','اَن','an','']};
+
 const $ = id => document.getElementById(id);
 const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]/g,'');
 const nfa = s => s.replace(/ي/g,'ی').replace(/ى/g,'ی').replace(/ك/g,'ک').replace(/[ً-ْٰ‌‍\s]/g,'');
@@ -696,7 +922,7 @@ function syllabify(units, stress){
 // ---- Irish spelling -> Persian letters
 const GV=[['aoi','ی','ee'],['ao','ی','ee'],['eoi','و','oh'],['eo','و','oh'],['uai','و','oo'],['ua','و','oo'],['aí','ی','ee'],['uí','ی','ee'],['ái','ا','aw'],['eá','ا','aw'],['iá','یا','ee-aw'],['á','ا','aw'],['éa','ِی','ay'],['éi','ِی','ay'],['ae','ِی','ay'],['é','ِی','ay'],['ío','ی','ee'],['í','ی','ee'],['ói','و','oh'],['ó','و','oh'],['úi','و','oo'],['ú','و','oo'],['ia','یِ','ee-e'],['ea','َ','a'],['ai','َ','a'],['ei','ِ','e'],['io','ِ','i'],['iu','یو','yu'],['oi','ُ','o'],['ui','ِ','i'],['a','َ','a'],['e','ِ','e'],['i','ِ','i'],['o','ُ','o'],['u','ُ','u']].sort((a,b)=>b[0].length-a[0].length);
 const GC=[['bhf','و','v'],['bh','و','v'],['mh','و','v'],['dh','',''],['gh','',''],['th','ه','h'],['ch','خ','kh'],['ph','ف','f'],['fh','',''],['sh','ه','h'],['ts','ت','t'],['nn','ن','n'],['ll','ل','l'],['rr','ر','r'],['c','ک','k'],['g','گ','g'],['b','ب','b'],['d','د','d'],['f','ف','f'],['h','ه','h'],['j','ج','j'],['k','ک','k'],['l','ل','l'],['m','م','m'],['n','ن','n'],['p','پ','p'],['r','ر','r'],['t','ت','t'],['v','و','v'],['w','و','w'],['y','ی','y'],['z','ز','z'],['x','کس','x'],['q','ک','k']].sort((a,b)=>b[0].length-a[0].length);
-const GSPEC=[['eadhbh','ِیو','ayv'],['iamh','یو','eev'],['aodh','ِی','ay'],['adh','ای','ai','ا','a'],['agh','ای','ai','ا','a'],['eadh','ای','ai','ا','a']].sort((a,b)=>b[0].length-a[0].length);
+const GSPEC=[['aigh','ای','ai','ی','ee'],['aidh','ای','ai','ی','ee'],['igh','ی','ee'],['idh','ی','ee'],['eadhbh','ِیو','ayv'],['iamh','یو','eev'],['aodh','ِی','ay'],['adh','ای','ai','ا','a'],['agh','ای','ai','ا','a'],['eadh','ای','ai','ا','a']].sort((a,b)=>b[0].length-a[0].length);
 const VOW='aeiouáéíóú', SLENDER='eiéí';
 function gaToFa(word){
   const w=word.toLowerCase().normalize('NFC').replace(/[^a-záéíóú]/g,'');
@@ -798,6 +1024,7 @@ function faToGa(input){
 }
 
 addMore();
+IDX.fa.set('ghazal',IDX.fa.get('غزل'));   // Ghazal is غزل; غزال is Ghazaal
 
 // ---- UI state
 let mode='fa', cur=null, sample=null, aiBusy=false, lastKey='', recentTimer=0;
@@ -812,28 +1039,113 @@ const aiKey=(dir,t)=>dir+'|'+(isFa(t)?nfa(t):t.trim().toLowerCase());
 const getAI=()=>{try{const o=JSON.parse(store.get('ainm-ai2')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 function saveAI(it){const o=getAI();o[aiKey(it.dir,it.lat)]=it;const k=Object.keys(o);if(k.length>200)delete o[k[0]];store.set('ainm-ai2',JSON.stringify(o))}
 
+// ---- family names and full names
+const SUR={fa:new Map(),faLoose:new Map(),ga:new Map(),en:new Map()};
+SURFA.split('\n').forEach(l=>{
+  const [fa,lat,ph]=l.trim().split(' '), r=faToGa(ph), it={dir:'fa',fa,lat,ga:r.ga,say:r.say,note:'',src:'list',sur:true};
+  [nfa(fa),strip(lat),strip(ph)].forEach(k=>{if(!SUR.fa.has(k))SUR.fa.set(k,it)});
+  if(!SUR.faLoose.has(loose(lat)))SUR.faLoose.set(loose(lat),it);
+});
+SURGA.split('\n').forEach(l=>{
+  const [full,fa,say,en,enFa,enSay]=l.trim().split('|'), ga=full.split(' ').pop(), k=strip(ga);
+  const eng=en&&(/^Ó .*(Briain|Conchúir|Néill|Conaill|Domhnaill|Laoghaire|Ruairc|Máille|Séaghdha|Tuathail|hEaghra|Gráda|Dubhda|Caoimh|Mathúna|Drisceoil)$/.test(full)?"O'"+en:en);
+  if(!SUR.ga.has(k))SUR.ga.set(k,{dir:'ga',fa,lat:ga,ga,say,note:(eng?`In English: ${eng}.`:'')+(/igh$/.test(ga)?' The ending -igh is "ee"; in the south many say "ig".':''),src:'list',sur:true});
+  if(en)SUR.en.set(strip(en),{dir:'ga',fa:enFa,lat:en,ga:en,say:enSay,note:`In Irish: ${full}.`,src:'list',sur:true,en:true});
+});
+// Persian family names made from a first name: حسینی, علیزاده, کریمیان …
+const SUFFIX=[['زاده',/zadeh?$/,'zádeh','zadeh'],['نژاد',/ne(j|zh)ad$/,'nezhád','nejad'],['پور',/p(ou|oo|u)r$/,'pur','pour'],['یان',/i(y)?an$/,'iyán','ian'],['یی',/(ei|ee|i|yi|ie|aei)$/,'yi','ei'],['ی',/(i|ee|y)$/,'i','i']];
+const toSounds=ga=>ga.toLowerCase().replace(/tsh/g,'#').replace(/ch/g,'kh').replace(/#/g,'ch').replace(/éi/g,'ey').replace(/í/g,'i').replace(/ú/g,'u');
+function derive(t){
+  const fa=isFa(t), k=fa?nfa(t):strip(t);
+  for(const [sf,re,ph,lt] of SUFFIX){
+    if(fa?!k.endsWith(sf):!re.test(k))continue;
+    const b=fa?k.slice(0,-sf.length):k.replace(re,''); if(b.length<3)continue;
+    const it=IDX.fa.get(b)||(!fa&&LOOSE.get(loose(b))); if(!it)continue;
+    const base=toSounds(it.ga), vowel=/[áaeiou]$/.test(base);
+    if(faToGa(base).ga!==it.ga||(ph==='yi')!==(vowel&&/^[iy]/.test(ph)))continue;
+    const r=faToGa(base+ph);
+    return {dir:'fa',fa:fa?t:it.fa+sf,lat:fa?it.lat+lt:t,ga:r.ga,say:r.say,note:'',src:'built',sur:true};
+  }
+  return null;
+}
+function knownFa(t,first){
+  const k=isFa(t)?nfa(t):strip(t), L=!isFa(t);
+  const a=()=>IDX.fa.get(k)||(L&&LOOSE.get(loose(t))), b=()=>SUR.fa.get(k)||(L&&SUR.faLoose.get(loose(t)));
+  return (first?a()||b():b()||a())||derive(t);
+}
+// after Ní, Nic, Uí and Mhic the first letter softens: Ó Briain, Ní Bhriain
+const SOFT={b:['و','V'],m:['و','V'],c:['خ','KH'],g:['غ','GH'],d:['غ','GH'],s:['ه','H'],t:['ه','H'],p:['ف','F'],f:['','']};
+function softened(t){
+  const m=strip(t).match(/^([bmcgdstpf])h(.+)/), it=m&&SUR.ga.get(m[1]+m[2]); if(!it)return null;
+  let [f,s]=SOFT[m[1]]; if('gd'.includes(m[1])&&'ei'.includes(m[2][0])){f='ی';s='Y'}
+  let fa=f+it.fa.slice(1); if(!f&&!/^[لر]/.test(fa))fa='ا'+fa;
+  const say=it.say.replace(/^(SH|[A-Z])/i,x=>x===x.toUpperCase()?s:s.toLowerCase());
+  const ga=it.ga[0]+'h'+it.ga.slice(1);
+  return {...it,fa,say,ga,lat:ga};
+}
+function knownGa(t,first,soft){
+  const o=t.match(/^o['’‘`](.+)/i), k=strip(t);
+  if(o){const e=SUR.en.get(strip(o[1]))||IDX.ga.get(strip(o[1]));return e?{...e,fa:'او '+e.fa,ga:"O'"+e.ga,lat:"O'"+e.ga,say:'oh-'+e.say,en:true,sur:true}:null}
+  const a=()=>IDX.ga.get(k), b=()=>(/^[a-z]+$/i.test(t)&&SUR.en.get(k))||SUR.ga.get(k)||SUR.en.get(k)||SUR.en.get(k.replace(/^mac/,'mc'));
+  return (soft&&softened(t))||(first?a()||b():b()||a())||null;
+}
+function ruleGa(t){
+  const p=t.match(/^(o['’‘`]|mc|mac(?=[A-Z]))(.{2,})/i);
+  if(p&&(/^(o|mc)/i.test(p[1])||/^Mac[A-Z]/.test(t))){
+    const o=/^o/i.test(p[1]), r=gaToFa(p[2]), rest=p[2].charAt(0).toUpperCase()+p[2].slice(1), g=(o?"O'":/^mc/i.test(p[1])?'Mc':'Mac')+rest;
+    return {dir:'ga',fa:(o?'او ':'مَک ')+r.fa,lat:t,ga:g,say:(o?'oh-':'mak-')+r.say,note:'',src:'rules',en:true};
+  }
+  const r=gaToFa(t);
+  return {dir:'ga',fa:r.fa,lat:t,ga:/^h[A-ZÁÉÍÓÚ]/.test(t)?t:t.charAt(0).toUpperCase()+t.slice(1),say:r.say,note:'',src:'rules'};
+}
+function ruleFa(t){const r=faToGa(t);return {dir:'fa',fa:isFa(t)?t:'',lat:t,ga:r.ga,say:r.say,note:'',src:'rules'}}
+const isPre=(w,i,ws)=>{const k=strip(w);return !!PRE[k]&&!/['’‘`]/.test(w)&&(k==='an'?i>0&&!!PRE[strip(ws[i-1])]:k==='de'?i>0:i>0||ws.length>1)};
+function fullName(t){
+  const ws=t.split(/\s+/).filter(w=>/[a-zÀ-ɏ؀-ۿ]/i.test(w)); if(ws.length<2)return null;
+  let dir=mode;
+  if(isFa(t))dir='fa';
+  else if(ws.some((w,i)=>/^(o['’‘`]|mc)./i.test(w)||(/^(ó|o|ní|ni|nic|mac|mag|uí|mhic)$/i.test(w.normalize('NFC'))&&isPre(w,i,ws))))dir='ga';
+  else {
+    const n=ws.filter((w,i)=>knownFa(w,!i)).length, g=ws.filter((w,i)=>knownGa(w,!i)).length;
+    if(n!==g)dir=n>g?'fa':'ga';
+  }
+  const ai=getAI();
+  const parts=ws.map((w,i)=>{
+    if(dir==='fa')return knownFa(w,!i)||ai[aiKey('fa',w)]||ruleFa(w);
+    if(isPre(w,i,ws)){const p=PRE[strip(w)];return {dir,fa:p[1],lat:p[0],ga:p[0],say:p[2],note:p[3],src:'list',pre:true}}
+    const prev=i&&strip(ws[i-1]), after=i>0&&isPre(ws[i-1],i-1,ws);
+    return knownGa(w,!i,after&&['ni','nic','ui','mhic'].includes(prev))||ai[aiKey('ga',w)]||ruleGa(w);
+  });
+  const j=f=>parts.map(p=>p[f]).join(' '), has=s=>parts.some(p=>p.src===s);
+  const lat=parts.map(p=>isFa(p.lat)?p.name||'':p.lat);
+  return {dir,parts,words:ws,fa:parts.every(p=>p.fa)?j('fa'):'',ga:j('ga'),say:j('say'),lat:lat.every(Boolean)?lat.join(' '):t,
+    note:parts.filter(p=>p.note).map(p=>p.pre?p.note:`${p.ga}: ${p.note.trim()}`).join(' '),src:has('rules')?'rules':has('ai')?'ai':has('built')?'built':'list'};
+}
+
 function lookup(q){
   const t=q.trim(); if(!t)return null;
   const key=isFa(t)?nfa(t):strip(t);
   const order=mode==='fa'?['fa','ga']:['ga','fa'];
   for(const d of order){const it=IDX[d].get(key); if(it) return it;}
   if(mode==='fa'&&!isFa(t)){const it=LOOSE.get(loose(t)); if(it) return it;}
+  const full=fullName(t); if(full) return full;
+  const sur=mode==='fa'?knownFa(t)||(strip(t).length>4&&knownGa(t)):knownGa(t)||(isFa(t)&&knownFa(t)); if(sur) return sur;
   const known=getAI()[aiKey(isFa(t)?'fa':mode,t)]; if(known) return known;
-  if(isFa(t)||mode==='fa'){const r=faToGa(t);return {dir:'fa',fa:isFa(t)?t:'',lat:t,ga:r.ga,say:r.say,note:'',src:'rules'}}
-  const r=gaToFa(t);
-  return {dir:'ga',fa:r.fa,lat:t,ga:t.charAt(0).toUpperCase()+t.slice(1),say:r.say,note:'',src:'rules'};
+  return isFa(t)||mode==='fa'?ruleFa(t):ruleGa(t);
 }
 
 // ---- syllable breakdown: [{ga, fa, say}] or null
 function sliceIrish(r,G,orig){
   // a doubled consonant splits between its letters: Fion-nua-la, not Fio-nnua-la
   const st=G.map((g,k)=>{const s=g[0].i;return k&&g[0].t==='C'&&r.w[s]===r.w[s+1]&&!VOW.includes(r.w[s])?s+1:s});
-  const segs=st.map((s,k)=>r.w.slice(k?s:0,k+1<st.length?st[k+1]:r.w.length));
+  const src=orig.trim().length===r.w.length?orig.trim().normalize('NFC'):r.w;
+  const segs=st.map((s,k)=>src.slice(k?s:0,k+1<st.length?st[k+1]:r.w.length));
   if(segs.length&&/^[A-ZÁÉÍÓÚ]/.test(orig.trim()))segs[0]=segs[0].charAt(0).toUpperCase()+segs[0].slice(1);
   return segs;
 }
 function breakdown(it){
-  if(!it||!it.ga)return null;
+  if(!it||!it.ga||it.en)return null;
+  if(it.parts)return it.parts.flatMap((p,w)=>(!p.pre&&breakdown(p)||[{ga:p.ga,fa:p.fa,say:p.say}]).map(b=>({...b,w})));
   let ga=null, fa=null, say=(it.say||'').split('-').filter(Boolean);
   if(it.dir==='fa'){
     const src=it.fa&&isFa(it.fa)?it.fa:null;
@@ -862,14 +1174,15 @@ function breakdown(it){
     if(say.length!==ga.length)say=r.say.split('-').filter(Boolean);
   }
   if(!ga||ga.length<2||ga.some(s=>!s))return null;
+  if(it.sur&&it.dir==='ga'&&it.say.split('-').length!==ga.length)return null;   // never contradict the list
   if(say.length!==ga.length)say=null;
   return ga.map((g,k)=>({ga:g,fa:fa?fa[k]:'',say:say?say[k]:''}));
 }
 
 const FADA={'á':['á','long "aa", as in father','آ'],'í':['í','"ee"','ی'],'ú':['ú','"oo"','و'],'é':['é','"ay"','ِی'],'ó':['ó','"oh"','و']};
-const GAHINT=[[/^c|c(?!h)/i,'c','always K','ک'],[/bh|mh/i,'bh / mh','v','و'],[/ao/i,'ao','"ee"','ای'],[/th/i,'th','h','ه'],[/ch/i,'ch','throaty kh','خ'],[/(dh|gh)/i,'dh / gh','silent here','—'],[/fh/i,'fh','silent','—'],[/s[eiéí]|[eiéí][^aeiouáéíóú]*s$/i,'s','"sh" next to e / i','ش']];
+const GAHINT=[[/igh( |$)/i,'-igh','"ee" at the end','ی'],[/^c|c(?!h)/i,'c','always K','ک'],[/bh|mh/i,'bh / mh','v','و'],[/ao/i,'ao','"ee"','ای'],[/th/i,'th','h','ه'],[/ch/i,'ch','throaty kh','خ'],[/dh|(^|[^i])gh/i,'dh / gh','silent here','—'],[/fh/i,'fh','silent','—'],[/s[eiéí]|[eiéí][^aeiouáéíóú]*s$/i,'s','"sh" next to e / i','ش']];
 function legend(it){
-  const L=[], g=it.ga.toLowerCase();
+  const L=[], g=(it.parts||[it]).filter(p=>!p.en).map(p=>p.ga).join(' ').toLowerCase();
   if(it.dir==='fa'){
     Object.keys(FADA).forEach(k=>{if(g.includes(k)){const f=FADA[k];L.push(`<li><b>${f[0]}</b> = ${esc(f[1])} <span lang="fa">${f[2]}</span></li>`)}});
     if(/ch/.test(g))L.push('<li><b>ch</b> = خ, as in "loch"</li>');
@@ -883,10 +1196,12 @@ function legend(it){
 }
 
 function irishHTML(text,bd){
-  if(bd&&bd.map(b=>b.ga).join('')===text) return bd.map((b,k)=>`<span class="seg" data-k="${k}">${fadaHTML(b.ga)}</span>`).join('');
+  const gap=k=>k&&bd[k].w!==bd[k-1].w?' ':'';
+  if(bd&&bd.map((b,k)=>gap(k)+b.ga).join('')===text) return bd.map((b,k)=>`${gap(k)}<span class="seg" data-k="${k}">${fadaHTML(b.ga)}</span>`).join('');
   return fadaHTML(text);
 }
 
+const BADGE={list:['✓ From the name list','badge list'],built:['✓ Built from a listed name','badge list'],rules:['≈ Rough guess','badge'],ai:['Suggested by AI','badge ai']};
 function show(it){
   cur=it;
   const big=$('big'), sec=$('second'), outp=$('outp');
@@ -899,6 +1214,7 @@ function show(it){
     $('badge').textContent='';$('note').textContent='';$('legend').innerHTML='';
     lastKey='';return;
   }
+  const long=it.ga.length>13;outp.classList.toggle('long',long);
   big.className='big';$('sayrow').hidden=false;
   const bd=breakdown(it);
   if(it.dir==='fa'){
@@ -914,12 +1230,13 @@ function show(it){
   }
   $('say').textContent=it.say||'';
   if(bd){
-    $('tiles').innerHTML=bd.map((b,k)=>`<button class="tile" type="button" data-k="${k}" style="--k:${k}"><span class="tg">${fadaHTML(b.ga)}</span>${b.fa?`<span class="tf" lang="fa">${esc(b.fa)}</span>`:''}${b.say?`<span class="ts${/[A-Z]/.test(b.say)?' st':''}">${esc(b.say)}</span>`:''}</button>`).join('');
+    const tile=(b,k)=>`<button class="tile" type="button" data-k="${k}" style="--k:${k}"><span class="tg">${fadaHTML(b.ga)}</span>${b.fa?`<span class="tf" lang="fa">${esc(b.fa)}</span>`:''}${b.say?`<span class="ts${/[A-Z]/.test(b.say)?' st':''}">${esc(b.say)}</span>`:''}</button>`;
+    $('tiles').innerHTML=it.parts?it.parts.map((p,w)=>p.pre?'':`<div class="word"><p class="wh"><b dir="auto">${esc(p.ga)}</b>${p.fa?` <span lang="fa">${esc(p.fa)}</span>`:''}${it.src==='list'?'':` <span class="${BADGE[p.src][1]}">${BADGE[p.src][0]}</span>`}</p><div class="tiles">${bd.map((b,k)=>b.w===w||(it.parts[b.w].pre&&b.w<w&&it.parts.slice(b.w,w).every(x=>x.pre))?tile(b,k):'').join('')}</div></div>`).join(''):bd.map(tile).join('');
     $('bd').hidden=false;
   } else $('bd').hidden=true;
-  const B={list:['✓ From the name list','badge list'],rules:['≈ Rough guess','badge'],ai:['Suggested by AI','badge ai']}[it.src];
+  const B=it.parts&&it.src==='rules'&&it.parts.some(p=>p.src!=='rules'&&!p.pre)?['≈ Partly a guess','badge']:BADGE[it.src];
   $('badge').textContent=B[0];$('badge').className=B[1];
-  $('note').textContent=it.note||(it.src==='rules'?(it.dir==='fa'&&!isFa(it.lat)?'A guess from the Latin spelling. Typing the name in Persian letters shows which vowels are long, so it gives a better result.':(it.dir==='fa'?'Only a guess: Persian script does not write short vowels (a, e, o), and ی can be "ee" or "ay".'+(canAsk()?' Ask AI for a better answer.':''):'A guess from spelling rules. It may be a little off.')):'');
+  $('note').textContent=it.note||(it.src==='rules'&&it.parts?'Words marked ≈ are guesses from spelling.':it.src==='rules'?(it.dir==='fa'&&!isFa(it.lat)?'A guess from the Latin spelling. Typing the name in Persian letters shows which vowels are long, so it gives a better result.':(it.dir==='fa'?'Only a guess: Persian script does not write short vowels (a, e, o), and ی can be "ee" or "ay".'+(canAsk()?' Ask AI for a better answer.':''):'A guess from spelling rules. It may be a little off.')):'');
   $('legend').innerHTML=legend(it);
   $('ask').hidden=!(it.src==='rules'&&canAsk());
   $('sig').hidden=it.dir!=='fa';
@@ -930,7 +1247,7 @@ function show(it){
 function setMode(m,keepQ){
   mode=m;store.set('ainm-mode',m);
   $('srcLang').textContent=m==='fa'?'Persian name':'Irish name';
-  $('hint').textContent=m==='fa'?'Persian letters give the best guess at long vowels.':'With or without accents: Cian, Siobhan, Niamh…';
+  $('hint').textContent=m==='fa'?'Persian letters give the best guess at long vowels.':'First name or full name, with or without accents: Niamh, Seán Ó Briain';
   if(!keepQ)run();
 }
 
@@ -960,6 +1277,7 @@ function openShow(){
   const it=cur, b=$('showBig'), s=$('showSecond');
   if(it.dir==='fa'){b.lang='ga';b.dir='ltr';b.innerHTML=fadaHTML(it.ga);s.lang='fa';s.dir='rtl';s.textContent=it.fa||''}
   else{b.lang='fa';b.dir='rtl';b.textContent=it.fa;s.lang='ga';s.dir='ltr';s.innerHTML=fadaHTML(it.ga)}
+  $('show').classList.toggle('long',it.ga.length>13);
   $('showSay').textContent=it.say||'';$('showSay').hidden=!it.say;
   $('show').hidden=false;
   try{const p=$('show').requestFullscreen?.();if(p&&p.catch)p.catch(()=>{})}catch(e){}
@@ -972,15 +1290,23 @@ function closeShow(){
 
 // ---- Ask AI
 function prompt(it){
+  if(it.parts){
+    const n=it.words.length, W=it.words.join(' ');
+    return it.dir==='fa'?`"${W}" is the full name of a person from Iran: first name, then family name. Recall the actual names, because Persian script omits short vowels. Write how Iranians say it.
+Reply with only a JSON object: {"latin":"","persian":"","sounds":""}. Each value must have exactly ${n} words separated by single spaces, in the same order.
+"sounds": lowercase, using exactly these vowels: á (long, written ا or آ), a (short), e, o, i (ee), u (oo), ey (ay); and kh, gh, sh, zh, ch, j, y, v for consonants. Put a hyphen only where two vowels meet. Example: رامین حسینی rámin hosseyni.`
+    :`"${W}" is the full name of a person from Ireland. Write how it is said in Ireland.
+Reply with only a JSON object: {"irish":"","persian":"","guide":""}. Each value must have exactly ${n} words separated by single spaces, in the same order. "irish": the name with its correct fadas. "persian": the sound in Persian script, with vowel marks where they help. "guide": an English sound-out, syllables joined by hyphens, stressed syllable in capitals. Example: Cian Ó Briain, کیِن او بریِن, KEE-en oh BREE-en.`;
+  }
   const n=it.lat||it.fa;
   const shape='Reply with only a JSON object: {"irish":"","persian":"","guide":"","note":""}. "guide" is an English sound-out with syllables joined by hyphens and the stressed syllable in capitals, like raa-MEEN. Persian names are stressed on the last syllable. "note" is one short sentence for the reader.';
-  if(it.dir==='fa') return `"${n}" is a first name used in Iran. It may be of Persian, Arabic, Turkish/Azeri, Kurdish or other origin. First recall the actual name and its usual Latin spelling, because Persian script omits short vowels: do not guess the vowels from the letters. Then write how Iranians say it.
+  if(it.dir==='fa') return `"${n}" is a first name or family name used in Iran. It may be of Persian, Arabic, Turkish/Azeri, Kurdish or other origin. First recall the actual name and its usual Latin spelling, because Persian script omits short vowels: do not guess the vowels from the letters. Then write how Iranians say it.
 Reply with only a JSON object: {"latin":"","persian":"","sounds":"","note":""}.
 "latin": the usual Latin spelling. "persian": the name in Persian script.
 "sounds": lowercase, using exactly these vowels: á (long, written ا or آ), a (short), e, o, i (ee), u (oo), ey (ay); and kh, gh, sh, zh, ch, j, y, v for consonants. Put a hyphen only where two vowels meet. Examples: رامین rámin, سهیل soheyl, عطیه atiyeh, سعیده sa-ideh, گلناز golnáz.
 "note": one short sentence on the name's meaning or origin, or "" if unsure. Do not describe the pronunciation.`;
   return (
-    `"${n}" is an Irish (Gaelic) first name. Give: "irish": its standard Irish spelling with fadas; "persian": how it is said in Ireland, written in Persian script with vowel marks where they help a Persian reader (for example Cian becomes کیِن, not سیان); "guide"; "note". ${shape}`);
+    `"${n}" is a first name or family name used in Ireland. Give: "irish": its standard Irish spelling with fadas; "persian": how it is said in Ireland, written in Persian script with vowel marks where they help a Persian reader (for example Cian becomes کیِن, not سیان); "guide"; "note". ${shape}`);
 }
 async function askClaude(text){
   if(sample){const r=await sample(text,{modelTier:'default'});return r.text}
@@ -995,12 +1321,24 @@ async function askClaude(text){
 async function ask(){
   if(!cur||aiBusy)return;
   if(!sample&&!store.get('ainm-key')){$('aiset').hidden=false;$('aiset').open=true;$('key').focus();return}
-  const it=cur; aiBusy=true; $('ask').disabled=true; $('ask').textContent='Asking…';
+  const it=cur, q0=$('q').value; aiBusy=true; $('ask').disabled=true; $('ask').textContent='Asking…';
   try{
     const txt=await askClaude(prompt(it));
     const m=txt.match(/\{[\s\S]*\}/); if(!m)throw new Error('No answer came back.');
     const o=JSON.parse(m[0]);
     let ans;
+    if(it.parts){
+      // only the guessed words take the AI's answer; words from the list stay as they are
+      const sp=f=>String(o[f]||'').normalize('NFC').trim().split(/\s+/), n=it.words.length, A=sp(it.dir==='fa'?'sounds':'guide'), P=sp('persian'), N=sp(it.dir==='fa'?'latin':'irish');
+      if([A,P,N].some(x=>x.length!==n)||(it.dir==='fa'&&A.some(x=>!/^[a-zá'-]+$/i.test(x))))throw new Error('The answer was not usable. Please try again.');
+      it.parts.forEach((p,i)=>{
+        if(p.src!=='rules')return;
+        const w=it.words[i], r=it.dir==='fa'&&faToGa(A[i].toLowerCase());
+        saveAI(r?{dir:'fa',lat:w,name:N[i],fa:isFa(w)?w:P[i],ga:r.ga,say:r.say,note:'',src:'ai'}:{dir:'ga',lat:w,fa:P[i],ga:N[i],say:A[i],note:'',src:'ai'});
+      });
+      store.set('ainm-auto','1'); if(cur===it){run();addRecent(q0)}
+      return;
+    }
     if(it.dir==='fa'){
       const ph=String(o.sounds||'').toLowerCase().normalize('NFC').trim();
       if(!/^[a-zá' -]+$/.test(ph))throw new Error('The answer was not usable. Please try again.');
@@ -1011,7 +1349,7 @@ async function ask(){
     if(cur===it){show(ans);addRecent($('q').value)}   // ignore a late answer if the name has changed
   }catch(e){
     $('aimsg').textContent='Could not ask the AI: '+(e.message||e.code||'unknown error');$('aimsg').hidden=false;
-  }finally{aiBusy=false;$('ask').disabled=false;$('ask').textContent='Ask AI'; if(cur&&cur!==it&&cur.src==='rules')autoAsk()}
+  }finally{aiBusy=false;$('ask').disabled=false;$('ask').textContent='Ask AI'; if(cur&&cur!==it&&$('q').value!==q0&&cur.src==='rules')autoAsk()}
 }
 // Shared page only: once the viewer has used Ask AI, names outside the list are asked automatically after a pause
 let autoTimer=0;
@@ -1042,6 +1380,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('show').hidden)c
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!$('show').hidden)closeShow()});
 $('ask').addEventListener('click',ask);
 $('savekey').addEventListener('click',()=>{const v=$('key').value.trim();if(!v)return;store.set('ainm-key',v);$('key').value='';$('aiset').open=false;ask()});
+if(runtime||ownComputer)$('priv').firstChild.textContent='Names stay in your browser unless you use Ask AI, which sends the name to Claude. Fonts load from Google. Is a name wrong? ';
 if(ownComputer){$('aiset').hidden=false}
 if(runtime){window.claude.use('sample').then(s=>{sample=s||null;if(cur)show(cur)}).catch(()=>{})}
 
