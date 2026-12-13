@@ -1114,7 +1114,13 @@ const SURFA = `محمدی Mohammadi mohammadi
 گنجی Ganji ganji
 لاریجانی Larijani lárijáni
 متین Matin matin
-مدنی Madani madani`;
+مدنی Madani madani
+بندریان Bandarian bandariyán
+افراز Afraz afráz
+کردسعدی Kordsaadi kordsa-di
+بشیری Bashiri bashiri
+نجف‌پور Najafpour najafpur
+کامیاب Kamyab kámyáb`;
 // Irish family names: Irish | Persian letters | guide | English form | Persian letters | guide. Ó, Mac and so on are added from PRE.
 const SURGA = `Ó Murchú|مورَخو|MUR-a-khoo|Murphy|مِرفی|MUR-fee
 Ó Ceallaigh|کَلی|KAL-ee|Kelly|کِلی|KEL-ee
@@ -1156,6 +1162,8 @@ Mac Gearailt|گَرِلت|GAR-ilt|Fitzgerald|فیتزجِرالد|fits-JER-ald
 Ó Dubhghaill|دوویل|DOO-il|Doyle|دُیل|DOYL
 Ó Buachalla|بوخَلا|BOO-kha-la|Buckley|باکلی|BUK-lee
 Ó Colmáin|کولومان|KUL-a-mawn|Coleman|کولمَن|KOHL-man
+Mac Aonghusa|اینگوسا|EEN-goo-sa|McGuinness|مَک گینِس|mak-GIN-is
+Mac Aongusa|اینگوسا|EEN-goo-sa
 Ó Cathasaigh|کَهَسی|KA-ha-see|Casey|کِیسی|KAY-see
 Ó Catháin|کَهان|ka-HAWN|Kane|کِین|KAYN
 Ó Flaithearta|فلاهَرتا|FLA-har-ta|Flaherty|فلاهِرتی|FLA-her-tee
@@ -1199,6 +1207,168 @@ Mac Cormaic|کورمِک|KOR-mik|McCormack|مَکورمَک|ma-KOR-mak
 // small words in Irish family names: [as written, Persian letters, guide, what it means]
 const PRE = {__proto__:null,o:['Ó','او','oh','Ó means "descendant of".'],ni:['Ní','نی','nee','Ní is the form of Ó used by women.'],nic:['Nic','نیک','nik','Nic is the form of Mac used by women.'],mac:['Mac','مَک','mak','Mac means "son of".'],mag:['Mag','مَگ','mag',''],ui:['Uí','ای','ee',''],mhic:['Mhic','ویک','vik',''],de:['de','دِ','deh',''],an:['an','اَن','an','']};
 
+// English first names used in Ireland, as said there: name | Persian letters | guide | other spellings
+const ENGLISH = `Claire|کلِر|KLAIR|clare
+Mary|مِری|MAIR-ee
+Sarah|سِرا|SAIR-a
+Anne|اَن|AN|ann
+Anna|اَنا|AN-a
+Catherine|کَترین|KATH-rin|kathryn,katherine
+Kate|کِیت|KAYT
+Katie|کِیتی|KAY-tee
+Margaret|مارگرِت|MAR-gret
+Elizabeth|اِلیزابِت|e-LIZ-a-beth
+Emma|اِما|EM-a
+Laura|لورا|LOR-a
+Rachel|رِیچِل|RAY-chel
+Rebecca|رِبِکا|re-BEK-a
+Jennifer|جِنیفِر|JEN-i-fer
+Jessica|جِسیکا|JES-i-ka
+Lisa|لیسا|LEE-sa
+Susan|سوزَن|SOO-zan
+Helen|هِلِن|HEL-en
+Ellen|اِلِن|EL-en
+Emily|اِمیلی|EM-i-lee
+Sophie|سوفی|SOH-fee|sophia
+Chloe|کلوئی|KLOH-ee
+Grace|گرِیس|GRAYS
+Hannah|هَنا|HAN-a
+Lucy|لوسی|LOO-see
+Amy|اِیمی|AY-mee
+Megan|مِگَن|MEG-an
+Louise|لوئیز|loo-EEZ
+Michelle|میشِل|mi-SHEL
+Nicola|نیکولا|NIK-o-la
+Jane|جِین|JAYN
+Julie|جولی|JOO-lee
+Karen|کَرِن|KAR-en
+Linda|لیندا|LIN-da
+Denise|دِنیس|de-NEES
+Fiona|فیونا|fee-OH-na
+Gillian|جیلیَن|JIL-ee-an
+Jacqueline|ژاکلین|JAK-a-leen
+Joanne|جوآن|joh-AN
+Kathleen|کَتلین|KATH-leen
+Lorraine|لورِین|lo-RAYN
+Maria|ماریا|ma-REE-a
+Marie|ماری|MAH-ree
+Patricia|پَتریشا|pa-TRISH-a
+Sandra|ساندرا|SAN-dra
+Teresa|تِریزا|te-REE-za|theresa
+Yvonne|ایوان|ee-VON
+Olivia|اولیویا|o-LIV-ee-a
+Ava|اِیوا|AY-va
+Isabelle|ایزابِل|IZ-a-bel|isabel,isabella
+Ella|اِلا|EL-a
+Zoe|زوئی|ZOH-ee
+Charlotte|شارلوت|SHAR-lot
+Amelia|اَمیلیا|a-MEE-lee-a
+Rose|رُز|ROHZ
+Ruth|روت|ROOTH
+Alice|اَلیس|AL-is
+Angela|اَنجِلا|AN-je-la
+Carmel|کارمِل|KAR-mel
+Bernadette|بِرنادِت|ber-na-DET
+Geraldine|جِرالدین|JER-al-deen
+Natalie|نَتالی|NAT-a-lee
+Victoria|ویکتوریا|vik-TOR-ee-a
+Caroline|کَرولاین|KAR-o-line
+Eva|ایوا|EE-va
+Bridget|بریجِت|BRIJ-it
+Deirdre|دیردره|DEER-dra
+Kerry|کِری|KER-ee
+Tara|تَرا|TAR-a
+Eileen|آیلین|EYE-leen
+Maureen|مورین|MOR-een
+Noreen|نورین|NOR-een
+Colette|کولِت|ko-LET
+Jean|جین|JEEN
+John|جان|JON
+James|جِیمز|JAYMZ
+Michael|مایکِل|MY-kel
+Patrick|پَتریک|PAT-rik
+Kevin|کِوین|KEV-in
+David|دِیوید|DAY-vid
+Paul|پال|PAWL
+Peter|پیتِر|PEE-ter
+Mark|مارک|MARK
+Brian|برایِن|BRY-an
+Thomas|تامِس|TOM-as
+Stephen|استیوِن|STEE-ven|steven
+Martin|مارتین|MAR-tin
+Anthony|اَنتونی|AN-to-nee
+Robert|رابِرت|ROB-ert
+William|ویلیام|WIL-yam
+Richard|ریچارد|RICH-ard
+Daniel|دَنیِل|DAN-yel
+Joseph|جوزِف|JOH-zef
+Andrew|اَندرو|AN-droo
+Christopher|کریستوفِر|KRIS-to-fer
+Gerard|جِرارد|JER-ard
+Declan|دِکلَن|DEK-lan
+Niall|نایل|NY-al
+Liam|لیام|LEE-am
+Conor|کانِر|KON-or|connor
+Owen|اوئِن|OH-en
+Dermot|دِرمَت|DER-mot
+Eamon|اِیمِن|AY-mon|eamonn
+Shane|شِین|SHAYN
+Adam|اَدَم|AD-am
+Alan|اَلَن|AL-an
+Barry|بَری|BAR-ee
+Ben|بِن|BEN
+Bernard|بِرنارد|BER-nard
+Brendan|بِرندَن|BREN-dan
+Charles|چارلز|CHARLZ
+Charlie|چارلی|CHAR-lee
+Colin|کالین|KOL-in
+Damien|دِیمیَن|DAY-mee-an
+Denis|دِنیس|DEN-is
+Derek|دِرِک|DER-ek
+Edward|اِدوارد|ED-ward
+Eugene|یوجین|YOO-jeen
+Frank|فرَنک|FRANK
+Gary|گَری|GAR-ee
+George|جورج|JORJ
+Harry|هَری|HAR-ee
+Henry|هِنری|HEN-ree
+Ian|ایِن|EE-an
+Jack|جَک|JAK
+Jason|جِیسِن|JAY-son
+Joe|جو|JOH
+Jonathan|جاناتان|JON-a-than
+Keith|کیث|KEETH
+Luke|لوک|LOOK
+Matthew|مَتیو|MATH-yoo
+Neil|نیل|NEEL
+Nicholas|نیکولاس|NIK-o-las
+Noel|نوئِل|NOH-el
+Oliver|اولیوِر|OL-i-ver
+Philip|فیلیپ|FIL-ip
+Ray|رِی|RAY
+Ryan|رایَن|RY-an
+Sam|سَم|SAM
+Simon|سایمِن|SY-mon
+Tim|تیم|TIM
+Tom|تام|TOM
+Tony|تونی|TOH-nee
+Vincent|وینسِنت|VIN-sent
+Alex|اَلِکس|AL-ex
+Aaron|اِرِن|AIR-on
+Adrian|اِیدریَن|AY-dree-an
+Dylan|دیلَن|DIL-an
+Ethan|ایتِن|EE-than
+Nathan|نِیتَن|NAY-than
+Noah|نوآ|NOH-a
+Angel|اِینجِل|AYN-jel
+Mel|مِل|MEL
+Gavin|گَوین|GAV-in
+Graham|گرِیهام|GRAY-am
+Trevor|ترِوِر|TREV-or
+Hugh|هیو|HYOO
+Fergus|فِرگِس|FER-gus
+Jim|جیم|JIM`;
+
 const $ = id => document.getElementById(id);
 const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]/g,'');
 const nfa = s => s.replace(/ي/g,'ی').replace(/ى/g,'ی').replace(/ك/g,'ک').replace(/[ً-ْٰ‌‍\s]/g,'');
@@ -1211,6 +1381,12 @@ const gaItems = GA.map(([ga,fa,say,note,alts]) => ({dir:'ga',fa,lat:ga,ga,say,no
 FA.forEach((r,i)=>{const it=faItems[i];[nfa(r[0]),strip(r[1]),strip(r[2]),...(r[5]||[]).map(strip)].forEach(k=>k&&!IDX.fa.has(k)&&IDX.fa.set(k,it))});
 GA.forEach((r,i)=>{const it=gaItems[i];[strip(r[0]),nfa(r[1]),...(r[4]||[]).map(strip)].forEach(k=>k&&!IDX.ga.has(k)&&IDX.ga.set(k,it))});
 
+// English names: an exact Irish spelling (Seán) wins, otherwise the English name beats an Irish name's English alias (Kevin is not Caoimhín)
+const ENG=new Map(), IRISH_OF=new Map();
+GA.forEach(r=>(r[4]||[]).forEach(a=>IRISH_OF.set(strip(a),r[0])));
+ENGLISH.split('\n').forEach(l=>{const [n,fa,say,alts]=l.trim().split('|'),it={dir:'ga',fa,lat:n,ga:n,say,note:'',src:'list',en:true};
+  [n,...(alts?alts.split(','):[])].forEach(a=>{const k=strip(a);if(!ENG.has(k))ENG.set(k,{...it,note:IRISH_OF.has(k)?`In Irish: ${IRISH_OF.get(k)}.`:''})})});
+const gaGet=k=>{const it=IDX.ga.get(k);return it&&strip(it.ga)===k?it:ENG.get(k)||it};
 const loose = s => strip(s).replace(/ou|oo/g,'u').replace(/ee/g,'i').replace(/[ea][iy](?![aeiou])/g,'ei').replace(/iy/g,'i').replace(/q/g,'gh').replace(/zh/g,'j').replace(/eh$/,'e').replace(/(.)\1+/g,'$1');
 const LOOSE = new Map();
 function addMore(){
@@ -1413,7 +1589,7 @@ function softened(t){
 function knownGa(t,first,soft){
   const o=t.match(/^o['’‘`](.+)/i), k=strip(t);
   if(o){const e=SUR.en.get(strip(o[1]))||IDX.ga.get(strip(o[1]));return e?{...e,fa:'او '+e.fa,ga:"O'"+e.ga,lat:"O'"+e.ga,say:'oh-'+e.say,en:true,sur:true}:null}
-  const a=()=>IDX.ga.get(k), b=()=>(/^[a-z]+$/i.test(t)&&SUR.en.get(k))||SUR.ga.get(k)||SUR.en.get(k)||SUR.en.get(k.replace(/^mac/,'mc'));
+  const a=()=>gaGet(k), b=()=>(/^[a-z]+$/i.test(t)&&SUR.en.get(k))||SUR.ga.get(k)||SUR.en.get(k)||SUR.en.get(k.replace(/^mac/,'mc'));
   return (soft&&softened(t))||(first?a()||b():b()||a())||null;
 }
 function ruleGa(t){
@@ -1469,7 +1645,7 @@ function lookup(q){
   const t=q.trim(); if(!t)return null;
   const key=isFa(t)?nfa(t):strip(t);
   const order=mode==='fa'?['fa','ga']:['ga','fa'];
-  for(const d of order){const it=IDX[d].get(key); if(it) return it;}
+  for(const d of order){const it=d==='ga'&&!isFa(t)?gaGet(key):IDX[d].get(key); if(it) return it;}
   if(mode==='fa'&&!isFa(t)){const it=LOOSE.get(loose(t)); if(it) return it;}
   const full=fullName(t); if(full) return full;
   const sur=mode==='fa'?knownFa(t)||(strip(t).length>4&&knownGa(t)):knownGa(t)||(isFa(t)&&knownFa(t)); if(sur) return sur;
